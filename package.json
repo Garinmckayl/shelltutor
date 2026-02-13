@@ -1,0 +1,42 @@
+{
+  "name": "shelltutor",
+  "version": "1.0.0",
+  "description": "Interactive shell command tutor powered by GitHub Copilot CLI — learn the terminal through hands-on challenges",
+  "main": "dist/index.js",
+  "bin": {
+    "shelltutor": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts"
+  },
+  "keywords": [
+    "shell",
+    "tutor",
+    "cli",
+    "copilot",
+    "learn",
+    "terminal",
+    "bash",
+    "education"
+  ],
+  "author": "Natnael Getenew Zeleke",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "boxen": "^5.1.2",
+    "commander": "^12.1.0",
+    "ora": "^5.4.1",
+    "inquirer": "^8.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/inquirer": "^8.2.10",
+    "typescript": "^5.7.0",
+    "ts-node": "^10.9.2"
+  }
+}
