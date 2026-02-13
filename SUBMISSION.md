@@ -51,6 +51,20 @@ That was the moment. The tool I couldn't build before suddenly became possible. 
 
 **GitHub Repository:** [https://github.com/Garinmckayl/shelltutor](https://github.com/Garinmckayl/shelltutor)
 
+### Video Walkthrough
+
+**Explain any command in plain English:**
+
+{% asciinema uIrbx2BRu7Lg6nVj %}
+
+**Explain complex commands (tar, rsync, awk...):**
+
+{% asciinema TBuXa6z3CIQOadHr %}
+
+**Browse all 26 challenges:**
+
+{% asciinema e8l18JBdseglIhDa %}
+
 ### The Explain Command — Better Than Man Pages
 
 This is the gateway feature. Ask about any command and Copilot CLI breaks it down:

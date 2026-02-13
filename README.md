@@ -4,6 +4,20 @@
 
 shelltutor is a CLI tool that teaches you shell commands by giving you real challenges, evaluating your answers with AI, and explaining solutions in plain English. It's like having a patient terminal teacher right in your shell.
 
+## Demo
+
+### Explain any command in plain English
+
+[![shelltutor explain demo](https://asciinema.org/a/uIrbx2BRu7Lg6nVj.svg)](https://asciinema.org/a/uIrbx2BRu7Lg6nVj)
+
+### Browse all 26 challenges across 8 topics
+
+[![shelltutor topics demo](https://asciinema.org/a/e8l18JBdseglIhDa.svg)](https://asciinema.org/a/e8l18JBdseglIhDa)
+
+### Explain complex commands (tar, rsync, awk...)
+
+[![shelltutor explain tar demo](https://asciinema.org/a/TBuXa6z3CIQOadHr.svg)](https://asciinema.org/a/TBuXa6z3CIQOadHr)
+
 ## Why shelltutor?
 
 Learning shell commands from documentation is painful. You read the man page, forget it immediately, and Google the same thing next week. shelltutor fixes this with:
