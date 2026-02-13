@@ -1,5 +1,6 @@
 import { execFile } from 'child_process';
 import { promisify } from 'util';
+import chalk from 'chalk';
 import { Challenge } from './challenges';
 
 const execFileAsync = promisify(execFile);
@@ -63,6 +64,26 @@ function cleanOutput(output: string): string {
 }
 
 /**
+ * Convert markdown formatting to terminal-friendly text with chalk colors.
+ */
+function renderMarkdown(text: string): string {
+  return text
+    .split('\n')
+    .map((line) => {
+      // Headers: ## Title -> bold white
+      if (/^#{1,3}\s/.test(line)) {
+        return chalk.bold.white(line.replace(/^#{1,3}\s+/, ''));
+      }
+      // Bold: **text** -> chalk bold
+      line = line.replace(/\*\*([^*]+)\*\*/g, (_, content) => chalk.bold(content));
+      // Inline code: `text` -> chalk cyan
+      line = line.replace(/`([^`]+)`/g, (_, content) => chalk.cyan(content));
+      return line;
+    })
+    .join('\n');
+}
+
+/**
  * Use Copilot CLI to evaluate if a user's answer is correct or equivalent
  * to the expected answer for a challenge.
  */
@@ -92,7 +113,7 @@ export async function evaluateAnswer(
     const isCorrect = !isIncorrect && /\bCORRECT\b/.test(firstLine);
     return {
       correct: isCorrect,
-      feedback: response,
+      feedback: renderMarkdown(response),
     };
   }
 
@@ -121,7 +142,7 @@ export async function generateHint(challenge: Challenge): Promise<string> {
   const prompt = `Give a helpful hint (without revealing the full answer) for this shell challenge: "${challenge.description}". The solution involves: ${challenge.expectedAnswers[0].split(' ')[0]}. Be concise — 1-2 sentences max.`;
 
   const response = await askCopilot(prompt);
-  return response || challenge.hint;
+  return response ? renderMarkdown(response) : challenge.hint;
 }
 
 /**
@@ -130,7 +151,7 @@ export async function generateHint(challenge: Challenge): Promise<string> {
 export async function explainCommand(command: string): Promise<string> {
   const prompt = `Explain this shell command in plain English, breaking down each part: ${command}`;
   const response = await askCopilot(prompt);
-  return response || `No explanation available. Make sure GitHub Copilot CLI is installed.`;
+  return response ? renderMarkdown(response) : `No explanation available. Make sure GitHub Copilot CLI is installed.`;
 }
 
 /**
@@ -140,7 +161,7 @@ export async function explainSolution(challenge: Challenge): Promise<string> {
   const prompt = `Explain this shell command and why it's the solution to "${challenge.description}": ${challenge.expectedAnswers[0]}. Be educational and concise.`;
 
   const response = await askCopilot(prompt);
-  return response || challenge.explanation;
+  return response ? renderMarkdown(response) : challenge.explanation;
 }
 
 /**
@@ -155,5 +176,5 @@ export async function suggestFollowUp(
   const prompt = `A student struggled with these shell topics: ${topics}. Suggest 2-3 specific things they should practice next and why. Be encouraging and concise.`;
 
   const response = await askCopilot(prompt);
-  return response || `Consider reviewing: ${[...new Set(incorrectChallenges.map((c) => c.topic))].join(', ')}`;
+  return response ? renderMarkdown(response) : `Consider reviewing: ${[...new Set(incorrectChallenges.map((c) => c.topic))].join(', ')}`;
 }

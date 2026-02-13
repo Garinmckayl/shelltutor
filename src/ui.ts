@@ -3,6 +3,33 @@ import boxen from 'boxen';
 import { Challenge, TOPICS, Difficulty } from './challenges';
 import { UserProgress, getAccuracy, getTopicAccuracy } from './progress';
 
+const MAX_WIDTH = 75;
+
+/**
+ * Wrap text to fit within a maximum width, preserving existing newlines.
+ */
+function wrapText(text: string, width: number): string {
+  return text
+    .split('\n')
+    .map((line) => {
+      if (line.length <= width) return line;
+      const words = line.split(' ');
+      const lines: string[] = [];
+      let current = '';
+      for (const word of words) {
+        if (current.length + word.length + 1 > width && current.length > 0) {
+          lines.push(current);
+          current = word;
+        } else {
+          current = current ? current + ' ' + word : word;
+        }
+      }
+      if (current) lines.push(current);
+      return lines.join('\n');
+    })
+    .join('\n');
+}
+
 const ICONS = {
   correct: '\u2713',   // ✓
   wrong: '\u2717',     // ✗
@@ -60,7 +87,7 @@ export function printChallenge(challenge: Challenge, number?: number): void {
   );
   console.log();
 
-  const box = boxen(chalk.white(challenge.description), {
+  const box = boxen(chalk.white(wrapText(challenge.description, MAX_WIDTH - 10)), {
     padding: { top: 0, bottom: 0, left: 1, right: 1 },
     margin: { top: 0, bottom: 0, left: 3, right: 0 },
     borderStyle: 'single',
@@ -87,7 +114,7 @@ export function printIncorrect(feedback?: string): void {
 }
 
 export function printHint(hint: string): void {
-  const box = boxen(chalk.yellow(hint), {
+  const box = boxen(chalk.yellow(wrapText(hint, MAX_WIDTH - 6)), {
     title: chalk.yellow.bold('Hint'),
     titleAlignment: 'left',
     padding: { top: 0, bottom: 0, left: 1, right: 1 },
@@ -99,7 +126,7 @@ export function printHint(hint: string): void {
 }
 
 export function printExplanation(explanation: string): void {
-  const box = boxen(chalk.white(explanation), {
+  const box = boxen(chalk.white(wrapText(explanation, MAX_WIDTH - 6)), {
     title: chalk.cyan.bold('Explanation'),
     titleAlignment: 'left',
     padding: { top: 0, bottom: 0, left: 1, right: 1 },
@@ -256,7 +283,7 @@ export function printSessionSummary(
 
 export function printFollowUp(suggestion: string): void {
   if (!suggestion) return;
-  const box = boxen(chalk.white(suggestion), {
+  const box = boxen(chalk.white(wrapText(suggestion, MAX_WIDTH - 6)), {
     title: chalk.magenta.bold('What to Practice Next'),
     titleAlignment: 'left',
     padding: { top: 0, bottom: 0, left: 1, right: 1 },

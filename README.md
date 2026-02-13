@@ -8,15 +8,15 @@ shelltutor is a CLI tool that teaches you shell commands by giving you real chal
 
 ### Explain any command in plain English
 
-[![shelltutor explain demo](https://asciinema.org/a/uIrbx2BRu7Lg6nVj.svg)](https://asciinema.org/a/uIrbx2BRu7Lg6nVj)
+[![shelltutor explain demo](https://asciinema.org/a/F2FKERfGh9sQXC6P.svg)](https://asciinema.org/a/F2FKERfGh9sQXC6P)
 
 ### Browse all 26 challenges across 8 topics
 
-[![shelltutor topics demo](https://asciinema.org/a/e8l18JBdseglIhDa.svg)](https://asciinema.org/a/e8l18JBdseglIhDa)
+[![shelltutor topics demo](https://asciinema.org/a/KFFNRcPv6E8NdEU2.svg)](https://asciinema.org/a/KFFNRcPv6E8NdEU2)
 
 ### Explain complex commands (tar, rsync, awk...)
 
-[![shelltutor explain tar demo](https://asciinema.org/a/TBuXa6z3CIQOadHr.svg)](https://asciinema.org/a/TBuXa6z3CIQOadHr)
+[![shelltutor explain tar demo](https://asciinema.org/a/Y6bANfNmU1Zb6YtP.svg)](https://asciinema.org/a/Y6bANfNmU1Zb6YtP)
 
 ## Why shelltutor?
 

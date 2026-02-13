@@ -55,15 +55,15 @@ That was the moment. The tool I couldn't build before suddenly became possible. 
 
 **Explain any command in plain English:**
 
-{% asciinema uIrbx2BRu7Lg6nVj %}
+{% asciinema F2FKERfGh9sQXC6P %}
 
 **Explain complex commands (tar, rsync, awk...):**
 
-{% asciinema TBuXa6z3CIQOadHr %}
+{% asciinema Y6bANfNmU1Zb6YtP %}
 
 **Browse all 26 challenges:**
 
-{% asciinema e8l18JBdseglIhDa %}
+{% asciinema KFFNRcPv6E8NdEU2 %}
 
 ### The Explain Command — Better Than Man Pages
 
